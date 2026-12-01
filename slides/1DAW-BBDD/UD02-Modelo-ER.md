@@ -1458,8 +1458,8 @@ En un instituto, cada alumno **pertenece a un único grupo**, cada grupo tiene *
 
 <pre class="mermaid">
 flowchart LR
-    AL["ALUMNO"] -- "(1,1)" --- PE{"PERTENECE<br/>_A"}
-    PE -- "(1,n)" --- GR["GRUPO"]
+    AL["ALUMNO"] -- "(1,n)" --- PE{"PERTENECE<br/>_A"}
+    PE -- "(1,1)" --- GR["GRUPO"]
     GR -- "(0,1)" --- TU{"ES_TUTOR<br/>_DE"}
     TU -- "(1,1)" --- PR["PROFESOR"]
     AL -- "(0,n)" --- TC{"TIENE_COMO<br/>_TUTOR"}
@@ -1486,7 +1486,7 @@ Comprobamos las **tres condiciones**:
 
 <pre class="mermaid">
 flowchart LR
-    AL["ALUMNO"] -- "(1,1)" --- PE{"PERTENECE_A"} -- "(1,n)" --- GR["GRUPO"] -- "(0,1)" --- TU{"ES_TUTOR_DE"} -- "(1,1)" --- PR["PROFESOR"]
+    AL["ALUMNO"] -- "(1,n)" --- PE{"PERTENECE_A"} -- "(1,1)" --- GR["GRUPO"] -- "(0,1)" --- TU{"ES_TUTOR_DE"} -- "(1,1)" --- PR["PROFESOR"]
 </pre>
 
 > 💡 **¿Y si un alumno pudiera estar en varios grupos (n)?** Entonces no sabríamos a través de qué grupo buscar su tutor: falla la condición 3 y el esquema **no** sería redundante.
@@ -1886,7 +1886,7 @@ flowchart LR
 <!-- _class: transicion -->
 <!-- _paginate: false -->
 
-# Fin de la Parte I
+# Fin 
 
 **El Modelo Entidad/Relación**
 
