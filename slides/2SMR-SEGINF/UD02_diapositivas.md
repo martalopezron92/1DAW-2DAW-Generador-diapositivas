@@ -866,6 +866,37 @@ CA raíz (en el navegador / sistema)  ──firma──►  CA intermedia  ─�
 
 <!-- content: UD02-C06 -->
 
+## La cadena de confianza: los eslabones
+
+Tu navegador no conoce la web, pero puede llegar a confiar en ella **eslabón a eslabón**.
+
+| Eslabón | Qué es | Qué hace |
+|---|---|---|
+| **1. CA raíz** | Autoridad en la que el sistema ya confía: su certificado viene **preinstalado** en el navegador o el sistema operativo. Es **autofirmado**. | Firma el certificado de la intermedia: «respondo por esta CA». Su clave privada se guarda **offline** y apenas se usa. |
+| **2. CA intermedia** | La CA que trabaja a diario. | Comprueba que quien pide el certificado controla el dominio (p. ej. `banco.es`) y lo firma con su clave privada. |
+| **3. Certificado de la web** | Une el dominio con su clave pública. | Lo envía el servidor al conectarte por HTTPS. |
+
+> **Analogía:** el director del instituto (raíz) firma el nombramiento de la jefa de estudios (intermedia), y ella firma tu justificante (web). Te fías del justificante porque te fías del director.
+
+---
+
+<!-- content: UD02-C06 -->
+
+## La cadena de confianza: cómo la verifica el navegador
+
+1. El servidor envía **su certificado** y el de la **CA intermedia**.
+2. Con la **clave pública de la intermedia**, el navegador comprueba la firma del certificado de la web.
+3. Con la **clave pública de la raíz**, que ya tiene instalada, comprueba la firma de la intermedia.
+4. Si todo cuadra y nada está **caducado** ni **revocado** → aparece el **candado**. Si falla un eslabón → aviso de **«conexión no segura»**.
+
+**¿Por qué existe la intermedia?** Si roban la clave de una intermedia, se **revoca solo esa** y la raíz sigue a salvo. Si robaran la de la raíz, habría que quitarla de **millones de dispositivos**.
+
+<span class="muted">Pruébalo: pulsa el candado de una web → «Certificado» → pestaña de detalles o jerarquía. Se ven los tres niveles de la cadena.</span>
+
+---
+
+<!-- content: UD02-C06 -->
+
 ## HTTPS: el candado del navegador
 
 1. El servidor envía su **certificado**.
